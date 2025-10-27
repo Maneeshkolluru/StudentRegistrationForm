@@ -1,0 +1,15 @@
+﻿
+@{
+    ViewBag.Title = "AddingMarks";
+}
+
+<h2>AddingMarks</h2>
+
+@using (Html.BeginForm("AddingMarks", "Register", FormMethod.Post))
+{
+    @Html.DropDownList("classid", new SelectList(ViewBag.Message, "ClassID", "ClassName"), "--Select Class--", new { @class = "form-control" });
+    <div style="color:red"> @ViewBag.Error </div>
+    <button type="submit">Submit</button>
+
+
+}

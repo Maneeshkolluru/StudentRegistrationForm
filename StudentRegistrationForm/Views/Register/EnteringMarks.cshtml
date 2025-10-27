@@ -1,0 +1,43 @@
+﻿@model List<StudentRegistrationForm.Models.TblSubjects>
+
+@{
+    ViewBag.Title = "Enter Marks";
+    int classId = Convert.ToInt32(Session["ClassId"]);
+    int stuId = Convert.ToInt32(Session["StudentId"]);
+}
+
+<h2>Enter Marks</h2>
+
+@using (Html.BeginForm("SaveMarks", "Register", FormMethod.Post))
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Subject Name</th>
+                <th>Min Marks</th>
+                <th>Max Marks</th>
+                <th>Enter Marks</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                <tr>
+                    <td>@Model[i].SubName</td>
+                    <td>@Model[i].MinMarks</td>
+                    <td>@Model[i].MaxMarks</td>
+                    <td>
+                        <input type="hidden" name="SubjectID[@i]" value="@Model[i].SubID" />
+                        <input type="number" name="Marks[@i]" class="form-control"
+                               min="@Model[i].MinMarks" max="@Model[i].MaxMarks" required />
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <input type="hidden" name="ClassID" value="@classId" />
+    <input type="hidden" name="StuID" value="@stuId" />
+
+    <button type="submit">Save Marks</button>
+}

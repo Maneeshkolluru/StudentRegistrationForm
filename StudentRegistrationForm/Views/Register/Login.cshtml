@@ -1,0 +1,152 @@
+﻿@model StudentRegistrationForm.Models.Register
+
+@{
+    ViewBag.Title = "Login";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        h2 {
+            margin-bottom: 25px;
+        }
+
+        form {
+            width: 1000px;
+        }
+
+            form div {
+                margin-bottom: 15px;
+            }
+
+        label {
+            display: inline-block;
+            width: 150px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 250px;
+            padding: 6px;
+            font-size: 14px;
+        }
+
+        .field-validation-error {
+            color: red;
+            margin-left: 10px;
+            font-size: 13px;
+        }
+
+        button[type="submit"] {
+            margin-left: 150px;
+            padding: 8px 20px;
+            background-color: #4285f4;
+            border: none;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+            button[type="submit"]:hover {
+                background-color: #3367d6;
+            }
+        
+
+        .custom-message {
+            display: inline-block;
+            margin-left: 50px;
+            margin-top: 5px;
+            padding: 6px 10px;
+            background-color: white;
+            color: red;
+            font-size: 14px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Login</h2>
+
+    @using (Html.BeginForm("Login", "Register", FormMethod.Post))
+    {
+        <div>
+            @Html.LabelFor(m => m.UserName)
+            @Html.TextBoxFor(m => m.UserName)
+            @Html.ValidationMessageFor(m => m.UserName)
+        </div>
+
+        <div>
+            @Html.LabelFor(m => m.Password)
+            @Html.PasswordFor(m => m.Password)
+            @Html.ValidationMessageFor(m => m.Password)
+        </div>
+
+        <button type="submit">Login</button>
+
+        
+            @Html.ActionLink("Register", "Index", "Register")
+      
+
+        <label class="custom-message">@ViewBag.Message</label>
+    }
+
+    <script src="~/Scripts/jquery-3.3.1.min.js"></script>
+    <script src="~/Scripts/jquery.validate.min.js"></script>
+    <script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+
+</body>
+</html>
+
+
+
+
+
+@*@model StudentRegistrationForm.Models.Register
+
+    @{
+        ViewBag.Title = "Login";
+    }
+
+    <h2>Login</h2>
+
+    @using (Html.BeginForm("Login","Register",FormMethod.Post))
+    {
+        <div>
+            @Html.LabelFor(m=>m.UserName)
+            @Html.TextBoxFor(m=>m.UserName)
+            @Html.ValidationMessageFor(m=>m.UserName)
+        </div>
+        <div>
+            @Html.LabelFor(m=>m.Password)
+            @Html.PasswordFor(m=>m.Password)
+        </div>
+
+        <button type="submit">Login</button>
+
+        @Html.ActionLink("Register","Index","Register")
+    }*@
+
+
+
+
+
+
+
+
+
+
+
+
+
+

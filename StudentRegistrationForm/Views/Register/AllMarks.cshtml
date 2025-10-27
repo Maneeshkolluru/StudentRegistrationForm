@@ -1,0 +1,55 @@
+﻿@model List<StudentRegistrationForm.Models.TblMarks>
+@{
+    ViewBag.Title = "AllMarks";
+}
+
+<h2>Marks</h2>
+
+
+<table class="table">
+
+    <tr>
+        <th>StuID</th>
+        <th>ClassID</th>
+        <th>SubjectID</th>
+        <th>Marks</th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.StuID</td>
+            <td>@item.ClassID</td>
+            <td>@item.SubjectID</td>
+            <td>@item.Marks</td>
+        </tr>
+
+
+    }
+    @using (Html.BeginForm("AddingMarks", "Register", FormMethod.Get))
+    {
+        <button type="submit">Add Marks</button>
+    }
+
+
+
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
